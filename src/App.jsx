@@ -1,24 +1,21 @@
-
-
-
+import Login, { Profile, Setting, UserKey } from "./UserComponent"
 
 function App() {
  
 
   return (
     <div>
-        <h1>First component</h1>
-     <Fruit></Fruit>
+        <h1>Importing and Exporting components</h1>
+       <Login/>
+       <Profile/>
+       <Setting/>
+       <h1>{UserKey}</h1>
       
     </div>
     
   )
 }
 
-function Fruit(){
-  return(
-    <h1>Apple</h1>
-  )
-}
+
 
 export default App
