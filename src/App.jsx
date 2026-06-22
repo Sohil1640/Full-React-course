@@ -1,18 +1,22 @@
-import Login, { Profile, Setting, UserKey } from "./UserComponent"
 
-function App() {
- 
+ const fruit=(name)=>{
+    alert(name)
+  }
 
-  return (
+function App(){
+  function  callFun(){
+    alert("function called")
+  }
+  //const fruit=(name)=>{
+    //alert(name)
+  //}
+  return(
     <div>
-        <h1>Importing and Exporting components</h1>
-       <Login/>
-       <Profile/>
-       <Setting/>
-       <h1>{UserKey}</h1>
-      
+        <h1>Event and function call</h1>
+        <button onClick={callFun}>click</button>
+        <button onClick={()=>fruit("apple")}>Apple</button>
+        <button onClick={()=>fruit("banana")}>Banana</button>
     </div>
-    
   )
 }
 
