@@ -1,21 +1,17 @@
-
- const fruit=(name)=>{
-    alert(name)
-  }
+import { useState} from "react";
+import Counter from "./Counter";
 
 function App(){
-  function  callFun(){
-    alert("function called")
-  }
-  //const fruit=(name)=>{
-    //alert(name)
-  //}
+const [fruit, setFruit]= useState("Apple");
+const handleFruit=()=>{
+  setFruit("Banana")
+}
   return(
     <div>
-        <h1>Event and function call</h1>
-        <button onClick={callFun}>click</button>
-        <button onClick={()=>fruit("apple")}>Apple</button>
-        <button onClick={()=>fruit("banana")}>Banana</button>
+        <h1>State in React Js</h1>
+        <h1>{fruit}</h1>
+        <button onClick={handleFruit}>Change Fruit Name</button>
+        <Counter/>
     </div>
   )
 }
