@@ -1,32 +1,28 @@
 import { useState } from "react"
-import Collage from "./Collage"
-import User from "./User"
-import Student from "./Student"
+
 
 
 function App(){
-    //let userName="Anil Sidhu";
-  // let age=29;
-  // let email= "anil@test.com"
-    // let userObject={
-    //   name:"anil sidhu",
-    //   age:"29",
-    //   email:"anil@.com"
-    // }
-
-    let collageNames=['IET','DU','IIT','NIT','MIT']
-    const [student ,setStudent]=useState();
+  const [name, setName]=useState('')
+  const [password, setPassword]=useState('')
+  const [email, setEmail]=useState('')
+ 
   return(
     <div>
-      <h1>Props in React js</h1>
-     { student && <Student name={student}/>}
-     <button onClick={()=>setStudent(student ? undefined : "basker")}>Update student name</button>
-       {/* <User name={userName} age={age} email={email}/>
-       <User user={userObject}/>
-       <Collage name={collageNames[0]}/>
-       <Collage name={collageNames[1]}/>
-       <Collage name={collageNames[2]}/> */}
-       
+      <h1>Controller Component</h1>
+      <form action="" method="get">
+        <input type="text" value={name} onChange={(event)=>setName(event.target.value)} placeholder="Enter Name" />
+        <br></br>
+        <input type="password" value={password} onChange={(event)=>setPassword(event.target.value)} placeholder="Enter Password" />
+          <br></br>
+        <input type="text" value={email} onChange={(event)=>setEmail(event.target.value)} placeholder="Enter Email"/>
+          <br></br>
+        <button>Submit</button>
+        <button onClick={()=>{setName(""); setEmail(""); setPassword("")}}>Clear</button>
+        <h3>{name}</h3>
+         <h3>{password}</h3>
+          <h3>{email}</h3>
+      </form>
     </div>
   )
 }
