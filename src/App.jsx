@@ -1,30 +1,86 @@
 import { useState } from "react"
+import User from "./User"
 
 
 
 
 function App(){
   
- const [gender, setGender]= useState("male");
- const [city, setCity]= useState("delhi");
+ const userData=[
+  {name:"anil",
+    age:"29",
+    email:"anil@gmail.com",
+    id:1
+  },
+  {name:"sam",
+    age:"25",
+    email:"sam@gmail.com",
+    id:2
+  },
+  {name:"petar",
+    age:"27",
+    email:"petar@gmail.com",
+    id:3
+  },
+  {name:"bruce",
+    age:"30",
+    email:"bruce@gmail.com",
+    id:4
+  }
+ ]
   return(
     <div>
-      <h1>Handle Radio and Dropdown</h1>
-         <h4>Select Gender</h4>
-         <input type="radio" name="gender" onChange={(event)=>setGender(event.target.value)} value={"male"} checked={gender=="male"} id="male" />
-         <label htmlFor="male">Male</label>
-
-         <input type="radio" name="gender"  onChange={(event)=>setGender(event.target.value)} value={"female"} checked={gender=="female"} id="female" />
-         <label htmlFor="female">Female</label>
-         <h2>Selected Gender : {gender}</h2>
-         <br />
-         <br />
-         <select onChange={(event)=>setCity(event.target.value)} defaultValue={"gurugram"}>
-          <option value="noida">Noida</option>
-         <option value="gurugram">Gurugram</option>
-         <option value="delhi">Delhi</option>
-         </select>
-         <h2>Selected City :{city}</h2>
+      <h1>Reuse Component in Loop</h1>
+      {
+        userData.map((user)=>(
+          <div>
+            <User user={user}/>
+          </div>
+        ))
+      }
+      {/* <h1>Loop in JSX with Map Function</h1> */}
+      {/* <table border="1">
+        <thead>
+          <tr>
+            <td>Id</td>
+            <td>Name</td>
+            <td>Email</td>
+            <td>Age</td>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            userData.map((user)=>(
+              <tr key={user.id}>
+            <td>{user.id}</td>
+            <td>{user.name}</td>
+            <td>{user.email}</td>
+            <td>{user.age}</td>
+          </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <h1>Dummy Data</h1>
+      <table border="1">
+        <thead>
+          <tr>
+            <td>Id</td>
+            <td>Name</td>
+            <td>Email</td>
+            <td>Age</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Anil</td>
+            <td>anil@gmail.com</td>
+            <td>29</td>
+          </tr>
+        </tbody>
+      </table> */}
+         
     </div>
   )
 }

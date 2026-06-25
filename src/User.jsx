@@ -1,10 +1,18 @@
-function User({user}){
+const User=({user})=>{
     return(
-    <div>
-         <h1>User Component</h1>
-         <h1>{user.name}</h1>
-         <h1>{user.age}</h1>
-         <h1>{user.email}</h1>
+    <div style={{
+        border:"1px solid green",
+        padding:"10px",
+        margin:"10px",
+        width:"400px",
+       
+        borderRadius:"10px"
+    }}>
+         <h1>Name: <span style={{color:"green"}}>{user.name}</span></h1>
+         <h1>Email: <span style={{color:"green"}}>{user.email}</span></h1>
+         <h1>Age: <span style={{color:"green"}}>{user.age}</span></h1>
+
+        
     </div>
     )
 }
