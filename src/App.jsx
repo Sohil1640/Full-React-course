@@ -1,86 +1,86 @@
-import { useState } from "react"
-import User from "./User"
-
-
-
+import Collage from "./Collage"
 
 function App(){
-  
- const userData=[
-  {name:"anil",
-    age:"29",
-    email:"anil@gmail.com",
-    id:1
-  },
-  {name:"sam",
-    age:"25",
-    email:"sam@gmail.com",
-    id:2
-  },
-  {name:"petar",
-    age:"27",
-    email:"petar@gmail.com",
-    id:3
-  },
-  {name:"bruce",
-    age:"30",
-    email:"bruce@gmail.com",
-    id:4
-  }
- ]
+
+  const collegeData = [
+    {
+      name:"IET Alwar",
+      city: "Alwar",
+      website:"www.iet.com",
+      student:[
+        {
+        name:"Anil shidu",
+        age:"29",
+        email:"anil@test.com"
+      },
+       {
+        name:"Petar",
+        age:"20",
+        email:"petar@test.com"
+      },
+       {
+        name:"Bruch",
+        age:"25",
+        email:"bruce@test.com"
+      }
+      ]
+    },
+    {
+      name:"IIT Delhi",
+      city: "Delhi",
+      website:"www.iit.com",
+      student:[
+        {
+        name:"Anil shidu",
+        age:"29",
+        email:"anil@test.com"
+      },
+       {
+        name:"Petar",
+        age:"20",
+        email:"petar@test.com"
+      },
+       {
+        name:"Bruch",
+        age:"25",
+        email:"bruce@test.com"
+      }
+      ]
+    },
+    {
+      name:"HCIET Hisar",
+      city: "Hisar",
+      website:"www.kciet.com",
+      student:[
+         {
+        name:"Anil shidu",
+        age:"29",
+        email:"anil@test.com"
+      },
+       {
+        name:"Petar",
+        age:"20",
+        email:"petar@test.com"
+      },
+       {
+        name:"Bruch",
+        age:"25",
+        email:"bruce@test.com"
+      }
+      ]
+    }
+  ]
+ 
   return(
     <div>
-      <h1>Reuse Component in Loop</h1>
-      {
-        userData.map((user)=>(
-          <div>
-            <User user={user}/>
-          </div>
-        ))
-      }
-      {/* <h1>Loop in JSX with Map Function</h1> */}
-      {/* <table border="1">
-        <thead>
-          <tr>
-            <td>Id</td>
-            <td>Name</td>
-            <td>Email</td>
-            <td>Age</td>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            userData.map((user)=>(
-              <tr key={user.id}>
-            <td>{user.id}</td>
-            <td>{user.name}</td>
-            <td>{user.email}</td>
-            <td>{user.age}</td>
-          </tr>
-            ))
-          }
-        </tbody>
-      </table>
-      <h1>Dummy Data</h1>
-      <table border="1">
-        <thead>
-          <tr>
-            <td>Id</td>
-            <td>Name</td>
-            <td>Email</td>
-            <td>Age</td>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1</td>
-            <td>Anil</td>
-            <td>anil@gmail.com</td>
-            <td>29</td>
-          </tr>
-        </tbody>
-      </table> */}
-         
+      <h1>Nested Looping with Component</h1>
+         {
+          collegeData.map((collage, index)=>(
+            <div key={index}>
+              <Collage collage={collage}/>
+            </div>
+          ))
+         }
     </div>
   )
 }
